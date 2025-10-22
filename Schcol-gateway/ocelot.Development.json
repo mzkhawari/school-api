@@ -1,0 +1,99 @@
+{
+  "GlobalConfiguration": {
+    "BaseUrl": "https://localhost:7132",
+    "LoadBalancerOptions": {
+      "Type": "RoundRobin" // الگوریتم بالانس بار
+    }
+  }, 
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/wss",
+      "DownstreamScheme": "wss",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7179
+        }
+      ],
+      "UpstreamPathTemplate": "/wss",
+      "UpstreamHttpMethod": [ "Get", "Post", "Delete", "Put" ]
+    },
+    {
+      "UpstreamPathTemplate": "/info/{url}",
+      "DownstreamPathTemplate": "/info/{url}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Delete", "Put" ],
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7179
+        }
+
+      ],
+      "DownstreamScheme": "https"
+    },
+    {
+      "UpstreamPathTemplate": "/api/report/{url}",
+      "DownstreamPathTemplate": "/api/report/{url}",
+      "UpstreamHttpMethod": [ "Get", "Post" ],
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7179
+        }
+
+      ],
+      "DownstreamScheme": "https"
+    },
+    {
+      "UpstreamPathTemplate": "/api/{url}/GetSelectOptions",
+      "DownstreamPathTemplate": "/api/{url}/GetSelectOptions",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7179
+        }
+
+      ],
+      "DownstreamScheme": "https"
+    },
+    {
+      "UpstreamPathTemplate": "/api/{url}/GetOptions",
+      "DownstreamPathTemplate": "/api/{url}/GetOptions",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7179
+        }
+
+      ],
+      "DownstreamScheme": "https"
+    },
+    {
+      "UpstreamPathTemplate": "/api/{url}",
+      "DownstreamPathTemplate": "/api/{url}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Delete", "Put" ],
+      "DownstreamHostAndPorts": [
+
+        {
+          "Host": "localhost",
+          "Port": 7179
+        },
+        {
+          "Host": "localhost",
+          "Port": 7179
+        }
+
+      ],
+      "DownstreamScheme": "https"
+    }
+
+  ],
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Ocelot": "Debug"
+    }
+  }
+}

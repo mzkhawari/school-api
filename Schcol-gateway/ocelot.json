@@ -1,0 +1,40 @@
+{
+  "GlobalConfiguration": {
+    "BaseUrl": "https://localhost:44413"
+  },
+  "RouteClaimsRequirement": {
+    "UserType": "registered"
+  },
+  "Routes": [
+    {
+      "UpstreamPathTemplate": "/api/{url}",
+      "DownstreamPathTemplate": "/api/{url}",
+      "UpstreamHttpMethod": [ "Get", "Post", "Delete", "Put" ],
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7227
+        }
+      ],
+      "DownstreamScheme": "https"
+    },
+    {
+      "UpstreamPathTemplate": "/api/{url}/{id}",
+      "DownstreamPathTemplate": "/api/{url}/{id}",
+      "UpstreamHttpMethod": [ "Put" ],
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7227
+        }
+      ],
+      "DownstreamScheme": "https"
+    }
+  ],
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Ocelot": "Debug"
+    }
+  }
+}
